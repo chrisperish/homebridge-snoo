@@ -1,0 +1,56 @@
+{
+  "pluginAlias": "SnooPlatform",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Unofficial plugin for the SNOO Smart Sleeper. Uses your Happiest Baby app credentials over the unofficial cloud API — Happiest Baby may change or break this API at any time. Consider using a dedicated caregiver account shared from your main account.",
+  "schema": {
+    "type": "object",
+    "required": ["name", "email", "password"],
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "SNOO"
+      },
+      "email": {
+        "title": "Happiest Baby Email",
+        "type": "string",
+        "required": true,
+        "format": "email",
+        "x-schema-form": { "type": "email" }
+      },
+      "password": {
+        "title": "Happiest Baby Password",
+        "type": "string",
+        "required": true,
+        "x-schema-form": { "type": "password" }
+      },
+      "enableSafetyClipSensor": {
+        "title": "Expose Safety Clip Contact Sensor",
+        "description": "Contact sensor that opens when either safety clip is unfastened.",
+        "type": "boolean",
+        "default": true
+      },
+      "enableOccupancySensor": {
+        "title": "Expose Baby Session Occupancy Sensor",
+        "description": "Occupancy sensor that reflects an active baby session.",
+        "type": "boolean",
+        "default": true
+      },
+      "enableHoldLock": {
+        "title": "Expose Level Lock (hold)",
+        "description": "Lock mechanism that toggles SNOO hold mode (prevents automatic level changes).",
+        "type": "boolean",
+        "default": true
+      },
+      "pollFallbackSeconds": {
+        "title": "Fallback Poll Interval (seconds)",
+        "description": "When the realtime connection is down, poll last-known state this often. 0 disables polling.",
+        "type": "integer",
+        "default": 0,
+        "minimum": 0,
+        "maximum": 3600
+      }
+    }
+  }
+}
